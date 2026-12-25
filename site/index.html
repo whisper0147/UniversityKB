@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大学课程个人知识库</title>
+  </head>
+  <body>
+    <div id="reading-progress" aria-hidden="true"></div>
+    <div id="cursor-ring" aria-hidden="true"></div>
+
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="btn-ghost mobile-only" type="button" data-magnetic>目录</button>
+          <a href="#/" class="brand" data-magnetic>
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-name">大学课程知识库</span>
+            <span class="brand-tag">PERSONAL ATLAS</span>
+          </a>
+        </div>
+
+        <nav class="topbar-nav" aria-label="主导航">
+          <a href="#/" class="nav-pill" data-route="home" data-magnetic>首页总览</a>
+          <a href="#/graph" class="nav-pill" data-route="graph" data-magnetic>知识图谱</a>
+          <a href="#/note/%E7%94%B5%E8%B7%AF_00_%E5%85%A8%E4%B9%A6%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97" class="nav-pill" data-route="circuit" data-magnetic>电路原理</a>
+          <a href="#/note/00_%E6%80%BB%E8%A7%88%E4%B8%8E%E6%9C%9F%E6%9C%AB%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97" class="nav-pill" data-route="pde" data-magnetic>数学物理方程</a>
+          <a href="#/note/%E5%AF%B9%E8%AF%9D%E5%BD%92%E6%A1%A3_%E6%95%B0%E7%90%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E7%9F%A5%E8%AF%86%E5%BA%93%E6%90%AD%E5%BB%BA" class="nav-pill" data-route="archive" data-magnetic>对话归档</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button id="search-trigger" class="search-trigger" type="button" data-magnetic>
+            <span class="search-label">混合检索笔记与公式</span>
+            <kbd class="kbd-hint">Ctrl K</kbd>
+          </button>
+          <button id="theme-toggle" class="btn-outline" type="button" data-magnetic>深色</button>
+        </div>
+      </header>
+
+      <div id="workspace" class="workspace">
+        <aside id="sidebar" class="sidebar" aria-label="知识库目录">
+          <div class="sidebar-inner">
+            <div class="sidebar-slider" id="sidebar-slider" aria-hidden="true"></div>
+            <div id="sidebar-tree"></div>
+          </div>
+        </aside>
+
+        <main id="main-stage" class="main-stage"></main>
+
+        <aside id="right-rail" class="right-rail" aria-label="大纲与局部图谱"></aside>
+      </div>
+    </div>
+
+    <!-- Floating Wikilink Hover Preview Popover -->
+    <div id="wikilink-popover" class="popover" role="tooltip" aria-hidden="true">
+      <div class="popover-meta">
+        <span class="popover-dot"></span>
+        <span class="popover-cat"></span>
+        <span class="popover-links"></span>
+      </div>
+      <div class="popover-title"></div>
+      <div class="popover-summary"></div>
+      <div class="popover-tags"></div>
+    </div>
+
+    <!-- Hybrid Search Command Palette Modal (Ctrl + K) -->
+    <div id="search-modal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-label="混合检索">
+        <div class="modal-input-row">
+          <span class="modal-prefix">HYBRID</span>
+          <input id="search-input" type="text" placeholder="支持精确关键词、公式符号（如 J_0'）或口语语义（如 边界不是0怎么办 / 圆鼓面）..." autocomplete="off" />
+          <button id="search-close" class="kbd-hint" type="button">ESC</button>
+        </div>
+
+        <div class="modal-controls">
+          <div class="mode-switch" role="tablist" aria-label="检索模式">
+            <button class="mode-btn active" data-mode="hybrid" type="button">混合检索 RRF</button>
+            <button class="mode-btn" data-mode="lexical" type="button">关键词 BM25</button>
+            <button class="mode-btn" data-mode="semantic" type="button">语义向量</button>
+          </div>
+          <div class="cat-switch" aria-label="范围筛选">
+            <button class="cat-btn active" data-cat="all" type="button">全部</button>
+            <button class="cat-btn" data-cat="课程体系" type="button">课程</button>
+            <button class="cat-btn" data-cat="原子概念卡" type="button">概念卡</button>
+            <button class="cat-btn" data-cat="资料与归档" type="button">归档</button>
+          </div>
+        </div>
+
+        <div id="search-meta-bar" class="modal-meta-bar"></div>
+        <div id="search-results" class="modal-results"></div>
+
+        <div class="modal-footer">
+          <span id="search-stats">BM25+ · 128维语义向量 · 公式融合</span>
+          <span>上下键切换 · Enter 直达对应章节</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
